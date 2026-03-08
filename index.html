@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para minha Mãe ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(180deg,#ff758c,#ff7eb3);
+overflow:hidden;
+}
+
+/* estrelas */
+
+.estrela{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+opacity:0.8;
+}
+
+/* cartão */
+
+#cartao{
+text-align:center;
+color:white;
+cursor:pointer;
+}
+
+#icone{
+font-size:110px;
+transition:0.3s;
+}
+
+#icone:hover{
+transform:scale(1.2);
+}
+
+/* carta */
+
+#carta{
+display:none;
+background:white;
+padding:40px;
+border-radius:20px;
+max-width:600px;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+animation:aparecer 1s;
+}
+
+#carta h1{
+color:#e91e63;
+}
+
+#carta p{
+font-size:18px;
+line-height:1.6;
+color:#333;
+}
+
+.foto img{
+width:220px;
+border-radius:20px;
+margin-top:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.assinatura{
+margin-top:20px;
+font-size:20px;
+color:#e91e63;
+font-weight:bold;
+}
+
+@keyframes aparecer{
+from{
+opacity:0;
+transform:scale(0.8);
+}
+to{
+opacity:1;
+transform:scale(1);
+}
+}
+
+/* flores */
+
+.flor{
+position:absolute;
+font-size:26px;
+animation:cair 6s linear infinite;
+}
+
+@keyframes cair{
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="cartao" onclick="abrirCarta()">
+<div id="icone">💐</div>
+<p>Clique para abrir sua homenagem</p>
+</div>
+
+<div id="carta">
+
+<h1>Feliz Dia das Mulheres 💐</h1>
+
+<p>
+Mãe, hoje é um dia especial para celebrar
+uma mulher incrível que sempre esteve ao meu lado.
+</p>
+
+<p>
+Obrigado por todo amor, carinho, cuidado
+e por tudo que você fez e faz por mim todos os dias.
+</p>
+
+<p>
+Você é um exemplo de força, dedicação
+e amor verdadeiro.
+</p>
+
+<p>
+Sou muito grato por ter você como minha mãe.
+Te amo muito ❤️
+</p>
+
+<div class="foto">
+<img src="foto.jpg">
+</div>
+
+<div class="assinatura">
+Com amor,<br>
+Seu filho ❤️
+</div>
+
+</div>
+
+<audio id="musica" loop>
+<source src="music.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* estrelas */
+
+for(let i=0;i<100;i++){
+
+let estrela=document.createElement("div")
+estrela.className="estrela"
+
+estrela.style.top=Math.random()*100+"%"
+estrela.style.left=Math.random()*100+"%"
+
+document.body.appendChild(estrela)
+
+}
+
+/* abrir carta */
+
+function abrirCarta(){
+
+document.getElementById("cartao").style.display="none"
+document.getElementById("carta").style.display="block"
+
+document.getElementById("musica").play()
+
+}
+
+/* chuva de flores */
+
+function criarFlor(){
+
+let flor=document.createElement("div")
+flor.className="flor"
+flor.innerHTML="🌸"
+
+flor.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(flor)
+
+setTimeout(()=>{flor.remove()},6000)
+
+}
+
+setInterval(criarFlor,700)
+
+</script>
+
+</body>
+</html>
